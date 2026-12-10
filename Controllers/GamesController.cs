@@ -22,11 +22,14 @@ namespace GamingAdminAPI.Controllers
         [HttpGet]
         public async Task<ActionResult<IEnumerable<Game>>> GetAllGames()
         {
-            var sql = @"SELECT g.*, gn.*, gr.*
-                FROM Game g
-                INNER JOIN Genre gn ON g.GenreId = gn.Id
-                INNER JOIN GamerRating gr ON g.GamerRatingId = gr.Id
-                ORDER BY g.Title";
+            var sql = @"SELECT g.*,
+        (SELECT COUNT(*) FROM GamerReview r
+         WHERE r.GameId = g.Id AND r.IsPublished = 1) AS ReviewCount,
+        gn.*, gr.*
+        FROM Game g
+        INNER JOIN Genre gn ON g.GenreId = gn.Id
+        INNER JOIN GamerRating gr ON g.GamerRatingId = gr.Id
+        ORDER BY g.Title";
 
             var games = await _db.QueryAsync<Game, Genre, GamerRating, Game>( // table 1, table 2, table 3, return type
                 sql,

@@ -12,6 +12,7 @@ namespace GamingAdminAPI.DTOs
         public string ImageUrl { get; set; } = string.Empty;
         public int GenreId { get; set; }
         public int GamerRatingId { get; set; }
+        public int ReviewCount { get; set; }
 
         public Genre Genre { get; set; } = null!;
 
