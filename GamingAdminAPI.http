@@ -1,0 +1,11 @@
+@GamingAdminAPI_HostAddress = http://localhost:5262
+
+GET {{GamingAdminAPI_HostAddress}}/api/games
+Accept: application/json
+
+###
+
+GET {{GamingAdminAPI_HostAddress}}/api/games/1
+Accept: application/json
+
+###
